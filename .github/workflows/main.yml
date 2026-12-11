@@ -19,4 +19,9 @@ jobs:
         - name: Run unit tests
           run: mvn test
         - name: Package the code 
-          run: mvn package
+          run: mvn package 
+        - name: upload the artifact to github Actions
+          uses: actions/upload-artifact@v7
+          with:
+            name: java-artifact-v1
+            path: target/*.jar
