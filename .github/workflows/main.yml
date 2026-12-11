@@ -32,4 +32,6 @@ jobs:
         - name: Clone the repo on the runner- checkout code
           uses: actions/checkout@v7 
         - name: Build the java code
-          run: mvn package
+          run: |
+           mvn compile
+           mvn package
