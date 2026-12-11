@@ -1,0 +1,22 @@
+
+name: CI and build of java code 
+on: push 
+jobs:
+    build-java:
+       runs-on: ubuntu-latest
+       steps:
+        - name: Install java and maven on the runner
+          uses: actions/setup-java@v6
+          with:
+            java-version: 17
+            distribution: temurin 
+        - name: Check Java version
+          run: java -version
+        - name: Clone the repo on the runner- checkout code
+          uses: actions/checkout@v7 
+        - name: Compile the java code
+          run: mvn compile
+        - name: Run unit tests
+          run: mvn test
+        - name: Package the code 
+          run: mvn package
